@@ -36,12 +36,22 @@
         <Tab text="Community">
             <fx:include source="CommunityTab.fxml"/>
         </Tab>
+        <Tab fx:id="advancedTestingTab" text="Advanced Testing">
+            <fx:include source="AdvancedTestingTab.fxml"/>
+        </Tab>
     </TabPane>
     
-    <HBox alignment="CENTER_RIGHT" prefHeight="30.0" style="-fx-background-color: #f0f0f0;">
+    <HBox alignment="CENTER_RIGHT" prefHeight="40.0" style="-fx-background-color: #f0f0f0;">
         <padding>
-            <Insets right="10.0" left="10.0"/>
+            <Insets right="10.0" left="10.0" top="5.0" bottom="5.0"/>
         </padding>
-        <Label text="ArtConnect Pro v1.0 | Mode: In-Memory"/>
+        <HBox spacing="8.0" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+            <Label text="Switch User:" style="-fx-font-weight: bold;"/>
+            <TextField fx:id="userSwitchField" prefWidth="100.0" promptText="User ID or 'admin'"/>
+            <Button fx:id="switchButton" text="Switch" onAction="#handleUserSwitch"/>
+            <Label fx:id="currentUserLabel" style="-fx-text-fill: #0066cc; -fx-font-weight: bold;" text="(Not set)"/>
+        </HBox>
+        <Separator visible="false" HBox.hgrow="ALWAYS"/>
+        <Label text="ArtConnect Pro v1.0"/>
     </HBox>
 </VBox>

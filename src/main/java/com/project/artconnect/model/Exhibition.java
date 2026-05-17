@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Exhibition {
+    private Long exhibitionId;
     private String title;
     private LocalDate startDate;
     private LocalDate endDate;
@@ -15,6 +16,14 @@ public class Exhibition {
     private List<Artwork> artworks = new ArrayList<>();
 
     public Exhibition() {
+    }
+
+    public Long getExhibitionId() {
+        return exhibitionId;
+    }
+
+    public void setExhibitionId(Long exhibitionId) {
+        this.exhibitionId = exhibitionId;
     }
 
     public Exhibition(String title, LocalDate startDate, LocalDate endDate, Gallery gallery) {
@@ -62,6 +71,17 @@ public class Exhibition {
 
     public void setGallery(Gallery gallery) {
         this.gallery = gallery;
+    }
+
+    public Long getGalleryId() {
+        return gallery != null ? gallery.getGalleryId() : null;
+    }
+
+    public void setGalleryId(Long galleryId) {
+        if (this.gallery == null) {
+            this.gallery = new Gallery();
+        }
+        this.gallery.setGalleryId(galleryId);
     }
 
     public String getCuratorName() {

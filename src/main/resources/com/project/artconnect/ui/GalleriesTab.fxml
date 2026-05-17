@@ -8,5 +8,30 @@
     <padding>
         <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
     </padding>
-    <ListView fx:id="galleryList" VBox.vgrow="ALWAYS" />
+    <HBox spacing="10.0" alignment="CENTER_LEFT">
+        <Label text="Edit the selected row, then validate." />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button text="Validate" onAction="#handleValidate" />
+        <Button text="Delete" onAction="#handleDelete" />
+    </HBox>
+    <HBox spacing="10.0" alignment="CENTER_LEFT">
+        <Label text="Owner" />
+        <TextField fx:id="ownerFilterField" promptText="Owner name" />
+        <Label text="Rating" />
+        <ComboBox fx:id="ratingComparisonBox" prefWidth="90.0" />
+        <TextField fx:id="ratingFilterField" promptText="Rating" prefWidth="90.0" />
+        <Button text="Filter" onAction="#handleFilter" />
+        <Button text="Clear" onAction="#handleClearFilters" />
+    </HBox>
+    <TableView fx:id="galleryTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="galleryIdColumn" text="Gallery ID" prefWidth="90" />
+            <TableColumn fx:id="nameColumn" text="Gallery Name" prefWidth="200" />
+            <TableColumn fx:id="addressColumn" text="Address" prefWidth="200" />
+            <TableColumn fx:id="ownerUserIdColumn" text="Owner User ID" prefWidth="110" />
+            <TableColumn fx:id="cityIdColumn" text="City ID" prefWidth="90" />
+            <TableColumn fx:id="ownerColumn" text="Owner" prefWidth="150" />
+            <TableColumn fx:id="ratingColumn" text="Rating" prefWidth="100" />
+        </columns>
+    </TableView>
 </VBox>

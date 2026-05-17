@@ -4,14 +4,14 @@ import java.time.LocalDateTime;
 
 public class Booking {
     private Workshop workshop;
-    private CommunityMember member;
+    private com.project.artconnect.model.AppUser member;
     private LocalDateTime bookingDate;
     private String paymentStatus; // PENDING, PAID, CANCELLED
 
     public Booking() {
     }
 
-    public Booking(Workshop workshop, CommunityMember member) {
+    public Booking(Workshop workshop, com.project.artconnect.model.AppUser member) {
         this.workshop = workshop;
         this.member = member;
         this.bookingDate = LocalDateTime.now();
@@ -26,11 +26,11 @@ public class Booking {
         this.workshop = workshop;
     }
 
-    public CommunityMember getMember() {
+    public com.project.artconnect.model.AppUser getMember() {
         return member;
     }
 
-    public void setMember(CommunityMember member) {
+    public void setMember(com.project.artconnect.model.AppUser member) {
         this.member = member;
     }
 

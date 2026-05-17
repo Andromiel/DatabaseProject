@@ -8,10 +8,23 @@
     <padding>
         <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
     </padding>
+    <HBox spacing="10.0" alignment="CENTER_LEFT">
+        <Label text="Theme" />
+        <TextField fx:id="themeFilterField" promptText="Theme" />
+        <Label text="Workshop Price" />
+        <ComboBox fx:id="priceComparisonBox" prefWidth="90.0" />
+        <TextField fx:id="priceFilterField" promptText="Price" prefWidth="90.0" />
+        <Button text="Filter" onAction="#handleFilter" />
+        <Button text="Clear" onAction="#handleClearFilters" />
+    </HBox>
     <Label text="Featured Exhibitions &amp; Content" style="-fx-font-size: 24; -fx-font-weight: bold;"/>
     <ScrollPane VBox.vgrow="ALWAYS">
         <FlowPane fx:id="discoverPane" hgap="20" vgap="20" prefWrapLength="1100">
             <!-- Cards will be added programmatically -->
         </FlowPane>
     </ScrollPane>
+    <VBox spacing="6.0">
+        <Label text="My Bookings" style="-fx-font-size: 18; -fx-font-weight: bold;"/>
+        <ListView fx:id="bookingsList" prefHeight="140.0"/>
+    </VBox>
 </VBox>

@@ -4,9 +4,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Gallery {
+    private Long galleryId;
     private String name;
     private String address;
     private String ownerName;
+    private Long ownerUserId;
+    private Long cityId;
     private String openingHours;
     private String contactPhone;
     private double rating;
@@ -14,6 +17,14 @@ public class Gallery {
     private List<Exhibition> exhibitions = new ArrayList<>();
 
     public Gallery() {
+    }
+
+    public Long getGalleryId() {
+        return galleryId;
+    }
+
+    public void setGalleryId(Long galleryId) {
+        this.galleryId = galleryId;
     }
 
     public Gallery(String name, String address, double rating) {
@@ -44,6 +55,22 @@ public class Gallery {
 
     public void setOwnerName(String ownerName) {
         this.ownerName = ownerName;
+    }
+
+    public Long getOwnerUserId() {
+        return ownerUserId;
+    }
+
+    public void setOwnerUserId(Long ownerUserId) {
+        this.ownerUserId = ownerUserId;
+    }
+
+    public Long getCityId() {
+        return cityId;
+    }
+
+    public void setCityId(Long cityId) {
+        this.cityId = cityId;
     }
 
     public String getOpeningHours() {

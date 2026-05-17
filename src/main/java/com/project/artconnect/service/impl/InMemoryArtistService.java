@@ -11,10 +11,12 @@ public class InMemoryArtistService implements ArtistService {
     private final Map<String, Discipline> disciplines = new LinkedHashMap<>();
 
     public InMemoryArtistService() {
-        initData();
     }
 
-    private void initData() {
+    public void initData(ArtistService artistService) {
+        artists.clear();
+        disciplines.clear();
+
         // Disciplines
         addDiscipline("Painting");
         addDiscipline("Sculpture");
@@ -22,17 +24,13 @@ public class InMemoryArtistService implements ArtistService {
         addDiscipline("Digital Art");
         addDiscipline("Music");
 
-        // Artists
-        addArtist("Leonardo Vinci", "Renaissance master and polymath.", 1452, "leo@vincistudio.it", "Florence",
-                "Painting", "Sculpture");
-        addArtist("Claude Monet", "Founder of French Impressionist painting.", 1840, "claude@monet.fr", "Giverny",
-                "Painting");
-        addArtist("Ansel Adams", "American landscape photographer and environmentalist.", 1902, "ansel@adams.co",
-                "San Francisco", "Photography");
-        addArtist("Frida Kahlo", "Mexican painter known for her many portraits and self-portraits.", 1907,
-                "frida@kahlo.mx", "Mexico City", "Painting");
-        addArtist("Auguste Rodin", "French sculptor, generally considered the founder of modern sculpture.", 1840,
-                "auguste@rodin.fr", "Paris", "Sculpture");
+        if (artistService == null) {
+            return;
+        }
+
+        for (Artist artist : artistService.getAllArtists()) {
+            artists.put(artist.getName(), artist);
+        }
     }
 
     private void addDiscipline(String name) {

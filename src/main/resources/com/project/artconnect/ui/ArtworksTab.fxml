@@ -8,10 +8,29 @@
     <padding>
         <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
     </padding>
+    <HBox spacing="10.0" alignment="CENTER_LEFT">
+        <Label text="Edit the selected row, then validate." />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button text="Validate" onAction="#handleValidate" />
+        <Button text="Delete" onAction="#handleDelete" />
+    </HBox>
+    <HBox spacing="10.0" alignment="CENTER_LEFT">
+        <Label text="Type" />
+        <TextField fx:id="typeFilterField" promptText="Type" />
+        <Label text="Price" />
+        <ComboBox fx:id="priceComparisonBox" prefWidth="90.0" />
+        <TextField fx:id="priceFilterField" promptText="Price" prefWidth="90.0" />
+        <Button text="Filter" onAction="#handleFilter" />
+        <Button text="Clear" onAction="#handleClearFilters" />
+    </HBox>
     <TableView fx:id="artworkTable" VBox.vgrow="ALWAYS">
         <columns>
+            <TableColumn fx:id="artworkIdColumn" text="Artwork ID" prefWidth="90" />
             <TableColumn fx:id="titleColumn" text="Title" prefWidth="200" />
+            <TableColumn fx:id="artistIdColumn" text="Artist ID" prefWidth="90" />
+            <TableColumn fx:id="galleryIdColumn" text="Gallery ID" prefWidth="90" />
             <TableColumn fx:id="artistColumn" text="Artist" prefWidth="150" />
+            <TableColumn fx:id="galleryColumn" text="Gallery" prefWidth="150" />
             <TableColumn fx:id="typeColumn" text="Type" prefWidth="100" />
             <TableColumn fx:id="priceColumn" text="Price" prefWidth="100" />
             <TableColumn fx:id="statusColumn" text="Status" prefWidth="150" />

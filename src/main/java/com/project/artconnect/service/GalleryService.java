@@ -11,4 +11,16 @@ public interface GalleryService {
     Optional<Gallery> getGalleryByName(String name);
 
     List<Exhibition> getExhibitionsByGallery(Gallery gallery);
+
+    default void createGallery(Gallery gallery) {
+        // Optional operation for non-JDBC implementations.
+    }
+
+    default void updateGallery(Gallery gallery) {
+        // Optional operation for non-JDBC implementations.
+    }
+
+    default void deleteGallery(String name) {
+        // Optional operation for non-JDBC implementations.
+    }
 }

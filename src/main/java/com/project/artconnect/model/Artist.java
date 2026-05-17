@@ -7,6 +7,7 @@ import java.util.List;
  * Artist entity representing a creator in the community.
  */
 public class Artist {
+    private Long artistId;
     private String name;
     private String bio;
     private Integer birthYear;
@@ -29,6 +30,14 @@ public class Artist {
         this.contactEmail = contactEmail;
         this.city = city;
         this.isActive = true;
+    }
+
+    public Long getArtistId() {
+        return artistId;
+    }
+
+    public void setArtistId(Long artistId) {
+        this.artistId = artistId;
     }
 
     // Getters and Setters

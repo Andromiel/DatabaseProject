@@ -1,6 +1,6 @@
 package com.project.artconnect.service.impl;
 
-import com.project.artconnect.model.CommunityMember;
+import com.project.artconnect.model.AppUser;
 import com.project.artconnect.model.Review;
 import com.project.artconnect.model.Artwork;
 import com.project.artconnect.service.CommunityService;
@@ -8,30 +8,44 @@ import com.project.artconnect.service.ArtworkService;
 import java.util.*;
 
 public class InMemoryCommunityService implements CommunityService {
-    private final Map<String, CommunityMember> members = new LinkedHashMap<>();
+    private final Map<String, AppUser> members = new LinkedHashMap<>();
 
     public InMemoryCommunityService() {
     }
 
-    public void initData(ArtworkService artworkService) {
-        CommunityMember alice = addMember("Alice Wonderland", "alice@art.com", "Paris");
-        CommunityMember bob = addMember("Bob Ross", "bob@happytrees.com", "London");
-        CommunityMember charlie = addMember("Charlie Brown", "charlie@peanuts.com", "New York");
+    public void initData(CommunityService communityService, ArtworkService artworkService) {
+        members.clear();
 
-        addReview(alice, artworkService.getArtworkByTitle("Mona Lisa").orElse(null), 5, "Unbelievable detail!");
-        addReview(bob, artworkService.getArtworkByTitle("Water Lilies").orElse(null), 4, "The colors are stunning.");
-        addReview(charlie, artworkService.getArtworkByTitle("The Thinker").orElse(null), 5, "Deeply moving.");
+        if (communityService == null) {
+            return;
+        }
+
+        for (AppUser member : communityService.getAllMembers()) {
+            if ((member.getName() == null || member.getName().isBlank())
+                    && (member.getFirstName() != null || member.getLastName() != null)) {
+                String firstName = member.getFirstName() != null ? member.getFirstName() : "";
+                String lastName = member.getLastName() != null ? member.getLastName() : "";
+                member.setName((firstName + " " + lastName).trim());
+            }
+            members.put(member.getName(), member);
+        }
+
+        if (artworkService == null) {
+            return;
+        }
+
+        List<Artwork> artworks = artworkService.getAllArtworks();
+        if (!artworks.isEmpty() && !members.isEmpty()) {
+            int index = 0;
+            for (AppUser member : members.values()) {
+                Artwork artwork = artworks.get(index % artworks.size());
+                addReview(member, artwork, 5, "Imported from database data.");
+                index++;
+            }
+        }
     }
 
-    private CommunityMember addMember(String name, String email, String city) {
-        CommunityMember m = new CommunityMember(name, email);
-        m.setCity(city);
-        m.setMembershipType("Premium");
-        members.put(name, m);
-        return m;
-    }
-
-    private void addReview(CommunityMember member, Artwork artwork, int rating, String comment) {
+    private void addReview(AppUser member, Artwork artwork, int rating, String comment) {
         if (member == null || artwork == null)
             return;
         Review r = new Review(member, artwork, rating, comment);
@@ -39,19 +53,27 @@ public class InMemoryCommunityService implements CommunityService {
     }
 
     @Override
-    public List<CommunityMember> getAllMembers() {
+    public List<AppUser> getAllMembers() {
         return new ArrayList<>(members.values());
     }
 
     @Override
-    public Optional<CommunityMember> getMemberByName(String name) {
+    public Optional<AppUser> getMemberByName(String name) {
         return Optional.ofNullable(members.get(name));
     }
 
     @Override
-    public List<Review> getReviewsByMember(CommunityMember member) {
+    public List<Review> getReviewsByMember(AppUser member) {
         if (member == null)
             return Collections.emptyList();
         return member.getReviews();
+    }
+
+    @Override
+    public void deleteMember(Long userId) {
+        if (userId == null) {
+            return;
+        }
+        members.values().removeIf(member -> userId.equals(member.getUserId()));
     }
 }

@@ -3,7 +3,7 @@ package com.project.artconnect.model;
 import java.time.LocalDate;
 
 public class Review {
-    private CommunityMember reviewer;
+    private com.project.artconnect.model.AppUser reviewer;
     private Artwork artwork;
     private int rating; // 1-5
     private String comment;
@@ -12,7 +12,7 @@ public class Review {
     public Review() {
     }
 
-    public Review(CommunityMember reviewer, Artwork artwork, int rating, String comment) {
+    public Review(com.project.artconnect.model.AppUser reviewer, Artwork artwork, int rating, String comment) {
         this.reviewer = reviewer;
         this.artwork = artwork;
         this.rating = rating;
@@ -20,11 +20,11 @@ public class Review {
         this.reviewDate = LocalDate.now();
     }
 
-    public CommunityMember getReviewer() {
+    public com.project.artconnect.model.AppUser getReviewer() {
         return reviewer;
     }
 
-    public void setReviewer(CommunityMember reviewer) {
+    public void setReviewer(com.project.artconnect.model.AppUser reviewer) {
         this.reviewer = reviewer;
     }
 

@@ -3,17 +3,27 @@ package com.project.artconnect.model;
 import java.time.LocalDateTime;
 
 public class Workshop {
+    private Long workshopId;
     private String title;
     private LocalDateTime date;
     private int durationMinutes;
     private int maxParticipants;
     private double price;
     private Artist instructor;
+    private Long artistId;
     private String location;
     private String description;
     private String level; // beginner, intermediate, advanced
 
     public Workshop() {
+    }
+
+    public Long getWorkshopId() {
+        return workshopId;
+    }
+
+    public void setWorkshopId(Long workshopId) {
+        this.workshopId = workshopId;
     }
 
     public Workshop(String title, LocalDateTime date, Artist instructor, double price) {
@@ -69,6 +79,14 @@ public class Workshop {
 
     public void setInstructor(Artist instructor) {
         this.instructor = instructor;
+    }
+
+    public Long getArtistId() {
+        return artistId;
+    }
+
+    public void setArtistId(Long artistId) {
+        this.artistId = artistId;
     }
 
     public String getLocation() {

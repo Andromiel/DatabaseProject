@@ -9,6 +9,19 @@
         <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
     </padding>
     <HBox spacing="10.0" alignment="CENTER_LEFT">
+        <Label text="Edit the selected row, then validate." />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button text="Validate" onAction="#handleValidate" />
+        <Button text="Delete" onAction="#handleDelete" />
+    </HBox>
+    <HBox spacing="10.0" alignment="CENTER_LEFT">
+        <Label text="City" />
+        <TextField fx:id="cityFilterField" promptText="City" />
+        <Label text="Birth Year" />
+        <ComboBox fx:id="yearComparisonBox" prefWidth="90.0" />
+        <TextField fx:id="yearFilterField" promptText="Year" prefWidth="90.0" />
+    </HBox>
+    <HBox spacing="10.0" alignment="CENTER_LEFT">
         <TextField fx:id="searchField" promptText="Search artists..." HBox.hgrow="ALWAYS" />
         <ComboBox fx:id="disciplineFilter" promptText="Filter by Discipline" />
         <Button text="Search" onAction="#handleSearch" />
@@ -16,6 +29,9 @@
     </HBox>
     <TableView fx:id="artistTable" VBox.vgrow="ALWAYS">
         <columns>
+            <TableColumn fx:id="artistIdColumn" text="Artist ID" prefWidth="90" />
+            <TableColumn fx:id="firstNameColumn" text="First Name" prefWidth="140" />
+            <TableColumn fx:id="lastNameColumn" text="Last Name" prefWidth="140" />
             <TableColumn fx:id="nameColumn" text="Name" prefWidth="200" />
             <TableColumn fx:id="cityColumn" text="City" prefWidth="150" />
             <TableColumn fx:id="emailColumn" text="Email" prefWidth="200" />

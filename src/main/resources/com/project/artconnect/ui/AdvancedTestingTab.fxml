@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="12.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.project.artconnect.ui.AdvancedTestingController">
+    <padding>
+        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+    </padding>
+    <HBox spacing="10.0" alignment="CENTER_LEFT">
+        <ComboBox fx:id="testSelectorOne" prefWidth="260.0" promptText="Select test" />
+        <Button text="Test" onAction="#handleTestOne" />
+    </HBox>
+    <HBox spacing="10.0" alignment="CENTER_LEFT">
+        <ComboBox fx:id="testSelectorTwo" prefWidth="260.0" promptText="Select test" />
+        <Button text="Test" onAction="#handleTestTwo" />
+        <FlowPane fx:id="functionParamsPane" hgap="6.0" vgap="6.0" prefWrapLength="700.0" HBox.hgrow="ALWAYS" />
+    </HBox>
+    <HBox spacing="10.0" alignment="CENTER_LEFT">
+        <ComboBox fx:id="testSelectorThree" prefWidth="260.0" promptText="Select test" />
+        <Button text="Test" onAction="#handleTestThree" />
+        <FlowPane fx:id="procedureParamsPane" hgap="6.0" vgap="6.0" prefWrapLength="700.0" HBox.hgrow="ALWAYS" />
+    </HBox>
+    <HBox spacing="10.0" alignment="CENTER_LEFT">
+        <ComboBox fx:id="testSelectorFour" prefWidth="260.0" promptText="Select test" />
+        <Button text="Test" onAction="#handleTestFour" />
+    </HBox>
+    <HBox spacing="10.0" alignment="CENTER_LEFT">
+        <ComboBox fx:id="testSelectorFive" prefWidth="260.0" promptText="Select test" />
+        <Button text="Test" onAction="#handleTestFive" />
+    </HBox>
+    <TextArea fx:id="outputArea" prefHeight="320.0" promptText="Output..." VBox.vgrow="ALWAYS" />
+</VBox>

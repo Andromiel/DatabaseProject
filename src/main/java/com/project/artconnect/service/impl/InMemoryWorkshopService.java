@@ -3,10 +3,9 @@ package com.project.artconnect.service.impl;
 import com.project.artconnect.model.Workshop;
 import com.project.artconnect.model.Booking;
 import com.project.artconnect.model.Artist;
-import com.project.artconnect.model.CommunityMember;
+import com.project.artconnect.model.AppUser;
 import com.project.artconnect.service.WorkshopService;
 import com.project.artconnect.service.ArtistService;
-import java.time.LocalDateTime;
 import java.util.*;
 
 public class InMemoryWorkshopService implements WorkshopService {
@@ -15,25 +14,21 @@ public class InMemoryWorkshopService implements WorkshopService {
     public InMemoryWorkshopService() {
     }
 
-    public void initData(ArtistService artistService) {
-        addWorkshop("Mastering Oil Painting", LocalDateTime.now().plusDays(5),
-                artistService.getArtistByName("Leonardo Vinci").orElse(null), 150.0, "Intermediate", "Florence Studio");
-        addWorkshop("Impressionist Landscapes", LocalDateTime.now().plusDays(10),
-                artistService.getArtistByName("Claude Monet").orElse(null), 120.0, "Beginner", "Giverny Gardens");
-        addWorkshop("Sculpting Modernity", LocalDateTime.now().plusDays(15),
-                artistService.getArtistByName("Auguste Rodin").orElse(null), 200.0, "Advanced", "Paris Workshop");
-    }
+    public void initData(WorkshopService workshopService, ArtistService artistService) {
+        workshops.clear();
 
-    private void addWorkshop(String title, LocalDateTime date, Artist instructor, double price, String level,
-            String location) {
-        if (instructor == null)
+        if (workshopService == null) {
             return;
-        Workshop w = new Workshop(title, date, instructor, price);
-        w.setLevel(level);
-        w.setLocation(location);
-        w.setDurationMinutes(180);
-        w.setMaxParticipants(10);
-        workshops.put(title, w);
+        }
+
+        for (Workshop workshop : workshopService.getAllWorkshops()) {
+            Artist instructor = workshop.getInstructor();
+            if (instructor != null && artistService != null) {
+                Artist linkedArtist = artistService.getArtistByName(instructor.getName()).orElse(instructor);
+                workshop.setInstructor(linkedArtist);
+            }
+            workshops.put(workshop.getTitle(), workshop);
+        }
     }
 
     @Override
@@ -47,7 +42,7 @@ public class InMemoryWorkshopService implements WorkshopService {
     }
 
     @Override
-    public void bookWorkshop(Workshop workshop, CommunityMember member) {
+    public void bookWorkshop(Workshop workshop, AppUser member) {
         if (workshop == null || member == null)
             return;
         Booking b = new Booking(workshop, member);
@@ -55,9 +50,16 @@ public class InMemoryWorkshopService implements WorkshopService {
     }
 
     @Override
-    public List<Booking> getBookingsByMember(CommunityMember member) {
+    public List<Booking> getBookingsByMember(AppUser member) {
         if (member == null)
             return Collections.emptyList();
         return member.getBookings();
+    }
+
+    @Override
+    public void deleteWorkshop(String title) {
+        if (title != null) {
+            workshops.remove(title);
+        }
     }
 }

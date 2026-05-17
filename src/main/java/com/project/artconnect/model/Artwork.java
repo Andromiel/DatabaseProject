@@ -7,6 +7,7 @@ import java.util.List;
  * Artwork entity representing a piece created by an artist.
  */
 public class Artwork {
+    private Long artworkId;
     private String title;
     private Integer creationYear;
     private String type; // painting, sculpture, etc.
@@ -16,6 +17,9 @@ public class Artwork {
     private double price;
     private Status status; // FOR_SALE, SOLD, EXHIBITED
     private Artist artist;
+    private Gallery gallery;
+    private Long artistId;
+    private Long galleryId;
     private List<ArtworkTag> tags = new ArrayList<>();
 
     public enum Status {
@@ -23,6 +27,14 @@ public class Artwork {
     }
 
     public Artwork() {
+    }
+
+    public Long getArtworkId() {
+        return artworkId;
+    }
+
+    public void setArtworkId(Long artworkId) {
+        this.artworkId = artworkId;
     }
 
     public Artwork(String title, Integer creationYear, String type, double price, Artist artist) {
@@ -105,6 +117,30 @@ public class Artwork {
 
     public void setArtist(Artist artist) {
         this.artist = artist;
+    }
+
+    public Gallery getGallery() {
+        return gallery;
+    }
+
+    public void setGallery(Gallery gallery) {
+        this.gallery = gallery;
+    }
+
+    public Long getArtistId() {
+        return artistId;
+    }
+
+    public void setArtistId(Long artistId) {
+        this.artistId = artistId;
+    }
+
+    public Long getGalleryId() {
+        return galleryId;
+    }
+
+    public void setGalleryId(Long galleryId) {
+        this.galleryId = galleryId;
     }
 
     public List<ArtworkTag> getTags() {
